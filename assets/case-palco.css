@@ -1,0 +1,89 @@
+/* Apresentação animada dos cases: a interface é montada em HTML e animada peça por peça (case-palco.js).
+   O desenho é feito num quadro fixo (.cv) de 1600×900 (ou 900×1200 no celular) e escalado para caber. */
+.palco { position: relative; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; margin: 0; color: #f5f5f7;
+  background: radial-gradient(90% 80% at 85% 0%, #1d212b 0%, #0b0c10 62%); border: 1px solid var(--n-line, rgba(255,255,255,.11)); }
+.palco__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.palco--vivo .palco__poster { display: none; }
+.palco__prog { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.08); z-index: 5; display: none; }
+.palco--vivo .palco__prog { display: block; }
+.palco__prog span { display: block; height: 100%; background: #d3ea55; transform: scaleX(0); transform-origin: left; }
+.palco__rever { position: absolute; right: 16px; top: 16px; z-index: 6; display: none; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); background: rgba(11,12,16,.6); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #f5f5f7; font: inherit; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+.palco__rever svg { width: 13px; height: 13px; }
+.palco--fim .palco__rever { display: inline-flex; }
+.palco__rever:hover { background: #d3ea55; color: #10160a; border-color: #d3ea55; }
+@media (max-width: 760px) { .palco { aspect-ratio: 3 / 4; border-radius: 18px; } }
+
+.cv { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform-origin: 0 0; }
+.cv--m { width: 900px; height: 1200px; }
+.cv * { box-sizing: border-box; }
+.cv::before { content: ""; position: absolute; inset: 0; background: radial-gradient(rgba(255,255,255,.07) 1.3px, transparent 1.9px) 0 0 / 28px 28px; -webkit-mask-image: radial-gradient(60% 60% at 70% 50%, #000, transparent); mask-image: radial-gradient(60% 60% at 70% 50%, #000, transparent); }
+
+/* legenda que conta a história */
+.cap { position: absolute; left: 90px; top: 270px; width: 480px; }
+.cap__rot { display: flex; align-items: center; gap: 12px; font-size: 15px; letter-spacing: .18em; text-transform: uppercase; color: #d3ea55; }
+.cap__rot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #d3ea55; }
+.cap__txt { margin: 22px 0 0; font-size: 50px; line-height: 1.08; letter-spacing: -.028em; font-weight: 500; }
+.cap__txt b { font-weight: 500; color: #d3ea55; }
+.cv--m .cap { left: 60px; top: 70px; width: 780px; }
+.cv--m .cap__rot { font-size: 22px; }
+.cv--m .cap__txt { font-size: 62px; margin-top: 26px; }
+
+/* área do aparelho */
+.zona { position: absolute; left: 630px; top: 160px; width: 900px; height: 580px; perspective: 1800px; }
+.cv--m .zona { left: 18px; top: 500px; transform: scale(.96); transform-origin: 0 0; }
+
+/* ---------- NaUTI Gestão ---------- */
+.cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; height: 440px; }
+.col { background: #e9eef1; border-radius: 14px; padding: 12px 10px; }
+.col > small { font-size: 12px; font-weight: 600; color: #0f2233; margin-bottom: 10px; }
+.cursor { position: absolute; width: 22px; height: 22px; z-index: 6; left: 0; top: 0; }
+
+/* ---------- NaUTI Play ---------- */
+.li { display: grid; grid-template-columns: 24px 1fr auto; gap: 10px; align-items: center; padding: 11px 0; border-bottom: 1px solid #eef2f4; font-size: 12.5px; }
+.li:last-child { border: 0; }
+.li i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #c6d2d9; display: grid; place-items: center; font-style: normal; font-size: 12px; color: transparent; transition: background .25s, border-color .25s, color .25s; }
+.li.ok i { background: #00355a; border-color: #00355a; color: #fff; }
+.li.ok span { color: #5c6b75; }
+.li em { font-style: normal; font-size: 11px; color: #8a98a2; }
+.cert { position: absolute; left: 120px; top: 70px; width: 660px; height: 440px; border-radius: 18px; background: #fff; color: #0f2233; font-family: "Inter", -apple-system, sans-serif; box-shadow: 0 50px 120px rgba(0,0,0,.65); padding: 40px 46px 40px 76px; z-index: 5; overflow: hidden; }
+.cert::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 40px; background: linear-gradient(180deg, #164b70, #00263f); }
+.cert small { font: 600 11px ui-monospace, Menlo, monospace; letter-spacing: .2em; color: #5c6b75; }
+.cert p { margin: 0; font-size: 14px; color: #5c6b75; line-height: 1.5; }
+.cert code { font: 12px ui-monospace, Menlo, monospace; color: #5c6b75; }
+
+/* ---------- Espaço Dalila Leão ---------- */
+.zona--d { height: 700px; top: 100px; }
+.cv--m .zona--d { top: 470px; transform: none; left: 0; }
+.fone { position: absolute; left: 280px; top: 0; width: 340px; height: 700px; border-radius: 52px; background: #0c0c0e; padding: 10px; box-shadow: 0 0 0 2px #5d5f66, 0 60px 120px rgba(0,0,0,.65); font-family: "Inter", -apple-system, sans-serif; color: #111418; }
+.cv--m .x { display: none; }
+
+/* Play: relógio da abertura */
+/* Dalila: folha de exercícios, próximo atendimento e barra de abas */
+.papel { position: absolute; left: 270px; top: 120px; width: 360px; padding: 34px 32px 40px; background: #f6f3ea; color: #23262b; border-radius: 6px; box-shadow: 0 40px 90px rgba(0,0,0,.55); font-family: "Inter", -apple-system, sans-serif; }
+.papel b { display: block; font-size: 22px; letter-spacing: -.02em; padding-bottom: 14px; border-bottom: 2px solid #23262b; margin-bottom: 10px; }
+.papel p { position: relative; margin: 0; padding: 15px 0 15px 38px; font-size: 17px; border-bottom: 1px dashed #c9c4b4; }
+.papel p i { position: absolute; left: 0; top: 13px; width: 22px; height: 22px; border: 2px solid #23262b; border-radius: 4px; }
+.papel em { position: absolute; right: -34px; bottom: 54px; font-style: normal; font-weight: 700; font-size: 21px; color: #c2410c; border: 3px solid #c2410c; border-radius: 10px; padding: 8px 14px; background: #f6f3ea; }
+.cv--m .papel em { right: -10px; }
+@media (max-width: 760px) { .palco__rever { top: auto; bottom: 18px; right: 14px; } }
+
+/* ---------- telas reais recortadas em peças ---------- */
+.jan { position: absolute; left: 500px; top: 122px; width: 1050px; height: 656px; border-radius: 16px; overflow: hidden; background: #f8fafb; box-shadow: 0 50px 110px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.1); }
+.cv--m .jan { left: 30px; top: 380px; width: 840px; height: 760px; }
+.jan__cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.tl { position: absolute; left: 0; top: 0; overflow: hidden; }
+.pc { position: absolute; display: block; font-style: normal; }
+.cv--t .cap { left: 70px; width: 390px; }
+.cv--t .cap__txt { font-size: 43px; }
+.cv--t.cv--m .cap { left: 60px; width: 780px; }
+.cv--t.cv--m .cap__txt { font-size: 62px; }
+.jan .cursor { width: 30px; height: 30px; }
+.toque { position: absolute; left: -30px; top: -30px; width: 60px; height: 60px; border-radius: 50%; background: rgba(211,234,85,.45); border: 2px solid #d3ea55; z-index: 6; pointer-events: none; }
+.jan .cursor { z-index: 7; }
+.cv--t .zona { left: 560px; }
+.cv--t.cv--m .zona { left: 18px; }
+/* Dalila: celular com as telas reais do app (390×844 reduzidas para caber) */
+.fone--r { left: 284px; top: 2px; width: 332px; height: 695px; }
+.f-vid { position: relative; width: 312px; height: 675px; border-radius: 42px; overflow: hidden; background: #e9ebee; }
+.f-cam { position: absolute; left: 0; top: 0; width: 390px; height: 844px; transform: scale(.8); transform-origin: 0 0; }
+.f-cam .toque { background: rgba(17,20,24,.28); border-color: rgba(255,255,255,.9); }

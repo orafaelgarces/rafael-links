@@ -122,7 +122,23 @@
 .tile--case { grid-column: span 7; grid-row: span 2; }
 .tile--case img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; transition: scale 1.2s var(--ease); }
 .tile--case:hover img { scale: 1.05; }
-.tile--case::after { content: ""; position: absolute; inset: 40% 0 0 0; background: linear-gradient(0deg, rgba(11,12,16,.92), transparent); }
+.tile--m { grid-column: span 5; }
+  .tile .tag { position: absolute; left: 22px; top: 22px; z-index: 1; font-style: normal; font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; padding: 8px 12px 8px 26px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  .tile .tag::before { content: ""; position: absolute; left: 11px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: var(--accent-ink); }
+  .tile--prox { grid-column: 1 / -1; flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 40px; padding: 36px 40px; background: radial-gradient(70% 140% at 100% 100%, rgba(211,234,85,.16), transparent 60%), radial-gradient(rgba(255,255,255,.09) 1.2px, transparent 1.8px) 0 0 / 22px 22px, #121319; }
+  .tile--prox:hover { border-color: rgba(211,234,85,.5); }
+  .prox__num { position: absolute; right: 290px; top: -44px; font-size: 300px; line-height: 1; font-weight: 600; letter-spacing: -.06em; color: transparent; -webkit-text-stroke: 1.5px rgba(211,234,85,.28); pointer-events: none; transition: translate .8s var(--ease), -webkit-text-stroke-color .4s; }
+  .tile--prox:hover .prox__num { translate: -14px 0; -webkit-text-stroke-color: rgba(211,234,85,.6); }
+  .prox__txt, .prox__acoes { position: relative; z-index: 1; }
+  .prox__txt h3 { font-size: clamp(1.7rem, 3.2vw, 2.7rem); line-height: 1.05; max-width: 13em; margin-top: 14px; }
+  .prox__p { color: #b9b9c0; font-size: 15.5px; max-width: 30em; margin-top: 12px; }
+  .prox__acoes { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; flex: none; }
+  .prox__btn { background: var(--accent); color: var(--accent-ink); display: inline-flex; align-items: center; gap: 10px; }
+  .prox__btn svg { width: 16px; height: 16px; transition: translate .3s var(--ease); }
+  .prox__btn:hover { background: #fff; color: var(--accent-ink); } .prox__btn:hover svg { translate: 3px -3px; }
+  .prox__link { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #b9b9c0; border-bottom: 1px solid rgba(255,255,255,.25); padding-bottom: 3px; }
+  .prox__link:hover { color: var(--accent); border-color: var(--accent); }
+  .tile--case::after { content: ""; position: absolute; inset: 40% 0 0 0; background: linear-gradient(0deg, rgba(11,12,16,.92), transparent); }
 .tile--case > * { position: relative; z-index: 1; }
 .tile h3 { font-size: clamp(1.25rem, 2vw, 1.7rem); letter-spacing: -.02em; }
 .tile p { color: #b9b9c0; font-size: 14.5px; margin-top: 6px; }
@@ -191,7 +207,10 @@
   .row3 p { grid-column: 1 / -1; justify-self: start; }
   .row3 b small { display: none; }
   .bento { grid-template-columns: 1fr; grid-auto-rows: auto; }
-  .tile--case, .tile--vazio, .tile--cta { grid-column: auto; grid-row: auto; }
+  .tile--case, .tile--vazio, .tile--cta, .tile--prox { grid-column: auto; grid-row: auto; }
+    .tile--prox { flex-direction: column; align-items: flex-start; gap: 28px; padding: 28px 24px; }
+    .prox__num { font-size: 190px; right: -10px; }
+    .prox__acoes { align-items: flex-start; }
   .tile--case { aspect-ratio: 4 / 3; }
   .tile--vazio, .tile--cta { min-height: 190px; }
   .panel { min-height: 0; gap: 14px; }
@@ -330,22 +349,47 @@
       <p class="eyebrow reveal"><span class="dmx" aria-hidden="true"></span><span data-i="eb-proj">Trabalho selecionado</span></p>
       <div class="head2">
         <h2 class="h2" data-words data-i="h2-proj">Estratégia que <span class="lime">ganha forma.</span></h2>
-        <span class="count">01</span>
+        <span class="count">04</span>
       </div>
       <div class="bento">
         <a class="tile tile--case reveal" href="/trabalho/loja-maiphone/">
           <img src="/trabalho/loja-maiphone/midia/card.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Landing page da Loja MaiPhone" data-i="alt-case">
+          <i class="tag" data-i="tag-site">Site</i>
           <em data-i="ver">Ver projeto ↗</em>
           <h3>Loja MaiPhone</h3>
-          <p data-i="case-tags">Site · Landing page · Design responsivo</p>
+          <p data-i="case-tags">Landing page · Design responsivo</p>
         </a>
-        <div class="tile tile--vazio reveal" style="--i:1">
-          <h3 data-i="prox">Próximo case</h3>
-          <p data-i="breve">Em breve por aqui.</p>
-        </div>
-        <div class="tile tile--cta reveal" style="--i:2">
-          <h3 data-i="seu">O próximo case pode ser o seu.</h3>
-          <a class="btn" href="#contato" data-i="cta">Iniciar um projeto</a>
+        <a class="tile tile--case tile--m reveal" style="--i:1" href="/trabalho/nauti-gestao/">
+          <img src="/trabalho/nauti-gestao/midia/card.webp" width="1000" height="1100" loading="lazy" decoding="async" alt="Painel NaUTI Gestão" data-i="alt-nauti-gestao">
+          <i class="tag" data-i="tag-sistema">Sistema</i>
+          <em data-i="ver">Ver projeto ↗</em>
+          <h3>NaUTI Gestão</h3>
+          <p data-i="tags-nauti-gestao">Painel de gestão · Design system</p>
+        </a>
+        <a class="tile tile--case tile--m reveal" style="--i:2" href="/trabalho/nauti-play/">
+          <img src="/trabalho/nauti-play/midia/card.webp" width="1000" height="1100" loading="lazy" decoding="async" alt="Plataforma NaUTI Play" data-i="alt-nauti-play">
+          <i class="tag" data-i="tag-app">Aplicativo</i>
+          <em data-i="ver">Ver projeto ↗</em>
+          <h3>NaUTI Play</h3>
+          <p data-i="tags-nauti-play">Plataforma de cursos · Protótipo</p>
+        </a>
+        <a class="tile tile--case reveal" style="--i:3" href="/trabalho/espaco-dalila-leao/">
+          <img src="/trabalho/espaco-dalila-leao/midia/card.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Aplicativo Espaço Dalila Leão" data-i="alt-espaco-dalila-leao">
+          <i class="tag" data-i="tag-app">Aplicativo</i>
+          <em data-i="ver">Ver projeto ↗</em>
+          <h3>Espaço Dalila Leão</h3>
+          <p data-i="tags-espaco-dalila-leao">Saúde · Em desenvolvimento</p>
+        </a>
+        <div class="tile tile--prox reveal" style="--i:4">
+          <div class="prox__txt">
+            <p class="eyebrow"><span class="dmx" aria-hidden="true"></span><span data-i="cta-eb">Próximo case</span></p>
+            <h3 data-i="seu">O próximo case pode ser o <span class="lime">seu.</span></h3>
+            <p class="prox__p" data-i="cta-p">Marca, site ou sistema: me conta o que você precisa e eu te mostro o caminho.</p>
+          </div>
+          <div class="prox__acoes">
+            <a class="btn prox__btn" href="#contato"><span data-i="cta">Iniciar um projeto</span> <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="prox__link" href="https://wa.me/5598982340912" target="_blank" rel="noopener" data-i="cta-zap">Conversar no WhatsApp</a>
+          </div>
         </div>
       </div>
     </div>
@@ -455,7 +499,7 @@
 
 <script>
 /* textos desta página em inglês (menu e rodapé ficam no site.js) */
-window.T_EN = {"eb-hero": "Brands, websites and systems", "eb-proj": "Selected work", "carrega": "Loading", "pular": "Skip to content", "h1a": "Brands that are hard to ignore.", "h1b": "Websites and systems to match.", "cta-hero": {"h": "Start a project", "href": "https://wa.me/5598982340912?text=Hi%2C%20Rafael%21%20I%20came%20from%20your%20website%20and%20I%20have%20a%20project%20in%20mind.%20I%27d%20like%20to%20talk."}, "onde": "Rafael Garcês · Teresina, Brazil", "explorar": "Explore", "lead": "Good design starts <span class=\"hl\">before the visuals</span>: first understand the business, frame the problem and find an efficient solution.", "quote": "“Strategy to make sense. Design to get noticed.”", "foto": {"alt": "Photo of Rafael Garcês"}, "cargo": "Brand and web designer", "bio": "Today I work at V4 Company on design and strategic creative direction and, in parallel, I take on independent visual identity and website projects.", "cta": "Start a project", "proj": "projects", "r1": "Brands", "r1p": "Logo, visual identity and the system that holds it all together.", "r2": "Websites", "r2p": "Company websites and landing pages built to sell.", "r3": "Apps and systems", "r3p": "App, dashboard and digital product interfaces.", "clientes": "I've worked with", "h2-proj": "Strategy that <span class=\"lime\">takes shape.</span>", "alt-case": {"alt": "Loja MaiPhone landing page"}, "ver": "View project ↗", "case-tags": "Website · Landing page · Responsive design", "prox": "Next case study", "breve": "Coming soon.", "seu": "The next case study could be yours.", "h2-serv": "From positioning to <span class=\"lime\">digital presence,</span> with the same care in every delivery.", "s1": "Brand", "s1l": "<li>Logo and visual identity system</li><li>Palette and typography</li><li>Brand usage direction</li><li>Final files in SVG, PNG and PDF</li>", "s2": "Website", "s2l": "<li>Company website</li><li>Landing page</li><li>Responsive design</li><li>Development and launch</li><li>Optimized structure and basic SEO</li>", "s3l": "<li>App interface</li><li>Dashboard</li><li>Digital product</li>", "h2-proc": "Four steps, <span class=\"hl\">no surprises</span> along the way.", "tabs": {"aria-label": "Process steps"}, "e0": "Conversation", "e1": "Proposal", "e2": "Design", "e3": "Delivery", "e0p": "I get to know the business and what needs solving.", "etapa1": "Step 01 of 04", "role": "Scroll to see the steps", "h2-faq": "Before we <span class=\"lime\">get started.</span>", "q0": "Do I need to hire brand and website together?", "a0": "You can talk to me about visual identity, a website or both. The starting point is understanding what your business needs.", "q1": "What do I get in an identity project?", "a1": "Logo and visual system, palette, typography and usage guidelines, with final files organized in SVG, PNG and PDF. Applications are defined in the project scope.", "q2": "How do I start the conversation?", "a2": "Click “Start a project” to reach me on WhatsApp. Tell me about your business, what you need to create and the goal of the project.", "h2-cont": "Your brand can <span class=\"lime\">communicate better.</span>", "sub": "If you're building a new business or feel your current presence no longer reflects the level of your company, let's talk.", "nome": "Name", "ph-nome": {"placeholder": "What's your name?"}, "email": "Email", "ph-email": {"placeholder": "you@example.com"}, "ph-fone": {"placeholder": "+1 555 000 0000"}, "enviar": "Continue on WhatsApp", "aviso": "Your details go in the message. You review and send it on WhatsApp.", "_titulo": "Rafael Garcês | Brands, websites and systems", "_descricao": "Brand, website and systems design with strategy and clarity. See Rafael Garcês's projects and let's talk about your business's presence."};
+window.T_EN = {"eb-hero": "Brands, websites and systems", "eb-proj": "Selected work", "carrega": "Loading", "pular": "Skip to content", "h1a": "Brands that are hard to ignore.", "h1b": "Websites and systems to match.", "cta-hero": {"h": "Start a project", "href": "https://wa.me/5598982340912?text=Hi%2C%20Rafael%21%20I%20came%20from%20your%20website%20and%20I%20have%20a%20project%20in%20mind.%20I%27d%20like%20to%20talk."}, "onde": "Rafael Garcês · Teresina, Brazil", "explorar": "Explore", "lead": "Good design starts <span class=\"hl\">before the visuals</span>: first understand the business, frame the problem and find an efficient solution.", "quote": "“Strategy to make sense. Design to get noticed.”", "foto": {"alt": "Photo of Rafael Garcês"}, "cargo": "Brand and web designer", "bio": "Today I work at V4 Company on design and strategic creative direction and, in parallel, I take on independent visual identity and website projects.", "cta": "Start a project", "proj": "projects", "r1": "Brands", "r1p": "Logo, visual identity and the system that holds it all together.", "r2": "Websites", "r2p": "Company websites and landing pages built to sell.", "r3": "Apps and systems", "r3p": "App, dashboard and digital product interfaces.", "clientes": "I've worked with", "h2-proj": "Strategy that <span class=\"lime\">takes shape.</span>", "alt-case": {"alt": "Loja MaiPhone landing page"}, "ver": "View project ↗", "case-tags": "Landing page · Responsive design", "alt-nauti-gestao": {"alt": "NaUTI Gestão dashboard"}, "tags-nauti-gestao": "Management dashboard · Design system", "tag-sistema": "System", "alt-nauti-play": {"alt": "NaUTI Play platform"}, "tags-nauti-play": "Course platform · Prototype", "tag-app": "App", "alt-espaco-dalila-leao": {"alt": "Espaço Dalila Leão app"}, "tags-espaco-dalila-leao": "Health · In development", "tag-site": "Website", "cta-eb": "Next case study", "seu": "The next case study could be <span class=\"lime\">yours.</span>", "cta-p": "Brand, website or system: tell me what you need and I will show you the path.", "cta-zap": "WhatsApp chat", "prox": "Next case study", "breve": "Coming soon.", "seu": "The next case study could be yours.", "h2-serv": "From positioning to <span class=\"lime\">digital presence,</span> with the same care in every delivery.", "s1": "Brand", "s1l": "<li>Logo and visual identity system</li><li>Palette and typography</li><li>Brand usage direction</li><li>Final files in SVG, PNG and PDF</li>", "s2": "Website", "s2l": "<li>Company website</li><li>Landing page</li><li>Responsive design</li><li>Development and launch</li><li>Optimized structure and basic SEO</li>", "s3l": "<li>App interface</li><li>Dashboard</li><li>Digital product</li>", "h2-proc": "Four steps, <span class=\"hl\">no surprises</span> along the way.", "tabs": {"aria-label": "Process steps"}, "e0": "Conversation", "e1": "Proposal", "e2": "Design", "e3": "Delivery", "e0p": "I get to know the business and what needs solving.", "etapa1": "Step 01 of 04", "role": "Scroll to see the steps", "h2-faq": "Before we <span class=\"lime\">get started.</span>", "q0": "Do I need to hire brand and website together?", "a0": "You can talk to me about visual identity, a website or both. The starting point is understanding what your business needs.", "q1": "What do I get in an identity project?", "a1": "Logo and visual system, palette, typography and usage guidelines, with final files organized in SVG, PNG and PDF. Applications are defined in the project scope.", "q2": "How do I start the conversation?", "a2": "Click “Start a project” to reach me on WhatsApp. Tell me about your business, what you need to create and the goal of the project.", "h2-cont": "Your brand can <span class=\"lime\">communicate better.</span>", "sub": "If you're building a new business or feel your current presence no longer reflects the level of your company, let's talk.", "nome": "Name", "ph-nome": {"placeholder": "What's your name?"}, "email": "Email", "ph-email": {"placeholder": "you@example.com"}, "ph-fone": {"placeholder": "+1 555 000 0000"}, "enviar": "Continue on WhatsApp", "aviso": "Your details go in the message. You review and send it on WhatsApp.", "_titulo": "Rafael Garcês | Brands, websites and systems", "_descricao": "Brand, website and systems design with strategy and clarity. See Rafael Garcês's projects and let's talk about your business's presence."};
 </script>
 <script src="/assets/site.js"></script>
 <script>
